@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>السيرة الذاتية | المحامي عمار المحمداوي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* ثيم كلاسيكي فاتح - عنابي وبرونزي */
+            --bg-body: #F4F6F8;
+            --bg-card: #FFFFFF;
+            --primary-color: #6B1C23; /* عنابي داكن */
+            --secondary-color: #C89F5A; /* برونزي / ذهبي مطفأ */
+            --text-dark: #2B2D42;
+            --text-gray: #6C757D;
+            --border-color: #E9ECEF;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            margin: 0; padding: 0; line-height: 1.8;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* زر تغيير اللغة */
+        #lang-btn {
+            position: fixed; top: 15px; left: 15px;
+            background: rgba(255, 255, 255, 0.9); color: var(--primary-color);
+            border: 2px solid var(--primary-color); padding: 5px 15px; border-radius: 8px;
+            cursor: pointer; font-weight: 700; z-index: 2000;
+            font-size: 0.9rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            font-family: 'Cairo', sans-serif; transition: 0.3s;
+        }
+        #lang-btn:hover { background: var(--primary-color); color: #fff; }
+
+        /* الهيدر بتصميم الغلاف (Cover) */
+        .profile-container {
+            background: var(--bg-card);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+        }
+        .cover-photo {
+            height: 160px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #3A0F13 100%);
+            position: relative;
+        }
+        .cover-photo::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://www.transparenttextures.com/patterns/cubes.png'); /* تأثير نسيج خفيف */
+            opacity: 0.2;
+        }
+
+        .profile-content {
+            padding: 0 25px;
+            position: relative;
+            text-align: right;
+            display: flex; flex-direction: column; align-items: flex-start;
+        }
+        html[dir="ltr"] .profile-content { text-align: left; }
+
+        .profile-img {
+            width: 140px; height: 140px;
+            border-radius: 20px; /* شكل مربع بحواف ناعمة بدلاً من دائرة */
+            border: 5px solid var(--bg-card);
+            object-fit: cover;
+            margin-top: -70px; /* رفع الصورة لتتداخل مع الغلاف */
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative; z-index: 2;
+        }
+
+        h1 { margin: 15px 0 5px; color: var(--primary-color); font-size: 1.8rem; font-weight: 800; }
+        .subtitle { font-size: 1.05rem; color: var(--text-gray); margin: 0; font-weight: 600; }
+        
+        .location-tag { 
+            font-size: 0.9rem; color: var(--secondary-color);
+            margin-top: 10px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 0 15px 100px; }
+
+        /* الإحصائيات (شريط أفقي متصل) */
+        .stats-bar {
+            display: flex; justify-content: space-around;
+            background: var(--bg-card); border-radius: 12px;
+            padding: 20px 10px; margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-color);
+        }
+        .stat-item { text-align: center; flex: 1; border-inline-end: 1px solid var(--border-color); }
+        .stat-item:last-child { border-inline-end: none; }
+        .stat-num { display: block; font-size: 1.5rem; color: var(--secondary-color); margin-bottom: 5px; }
+        .stat-label { font-size: 0.9rem; color: var(--text-dark); font-weight: 700; }
+
+        /* الأقسام والبطاقات البيضاء */
+        section { 
+            background: var(--bg-card); padding: 30px; 
+            border-radius: 15px; margin-bottom: 25px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-color);
+        }
+        .section-title {
+            font-size: 1.3rem; color: var(--primary-color); margin-top: 0; margin-bottom: 20px;
+            display: flex; align-items: center; gap: 10px; font-weight: 800;
+        }
+        .section-title i { color: var(--secondary-color); font-size: 1.4rem; }
+
+        #txt-about { color: var(--text-gray); font-size: 1rem; text-align: justify; margin: 0; }
+
+        /* الخدمات (تخطيط قائمة عرضية بدلاً من شبكة مربعات) */
+        .service-list { display: flex; flex-direction: column; gap: 15px; }
+        .service-row {
+            display: flex; align-items: flex-start; gap: 15px;
+            padding: 20px; background: var(--bg-body); border-radius: 10px;
+            border-inline-start: 4px solid var(--secondary-color);
+            transition: 0.3s;
+        }
+        .service-row:hover { transform: translateX(-5px); background: #fdfbf7; }
+        html[dir="ltr"] .service-row:hover { transform: translateX(5px); }
+        
+        .service-icon { 
+            background: #fff; width: 45px; height: 45px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary-color); font-size: 1.2rem; flex-shrink: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .service-text h3 { margin: 0 0 5px 0; color: var(--text-dark); font-size: 1.1rem; }
+        .service-text p { margin: 0; color: var(--text-gray); font-size: 0.9rem; line-height: 1.6; }
+
+        /* المهارات (تصميم المسار الزمني Timeline) */
+        .timeline { position: relative; padding-inline-start: 20px; border-inline-start: 2px dashed var(--secondary-color); margin-top: 20px; }
+        .time-item { position: relative; margin-bottom: 25px; padding-inline-start: 20px; }
+        .time-item::before {
+            content: ''; position: absolute; top: 5px; right: -27px;
+            width: 12px; height: 12px; background: var(--primary-color);
+            border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px var(--secondary-color);
+        }
+        html[dir="ltr"] .timeline { padding-inline-start: 20px; border-inline-start: 2px dashed var(--secondary-color); border-inline-end: none; }
+        html[dir="ltr"] .time-item::before { right: auto; left: -27px; }
+        
+        .time-title { font-size: 1.1rem; font-weight: 700; color: var(--primary-color); margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; }
+        .time-badge { background: var(--secondary-color); color: #fff; padding: 2px 10px; border-radius: 20px; font-size: 0.8rem; }
+        .time-desc { color: var(--text-gray); font-size: 0.95rem; margin: 0; }
+
+        /* القوائم النقطية */
+        #list-edu { padding-inline-start: 20px; margin: 0; color: var(--text-gray); }
+        #list-edu li { margin-bottom: 10px; font-weight: 600; }
+        #list-edu li::marker { color: var(--primary-color); }
+
+        /* حقوق التصميم للمطور */
+        .developer-credit {
+            text-align: center; margin-top: 30px; margin-bottom: 20px;
+            padding: 20px; border-top: 1px dashed var(--border-color);
+            font-size: 0.85rem; color: var(--text-gray);
+            background: var(--bg-card); border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+        .developer-credit strong { color: var(--primary-color); }
+        .developer-credit a {
+            display: inline-block; margin-top: 5px;
+            color: #fff; background-color: var(--secondary-color);
+            text-decoration: none; font-weight: 700;
+            padding: 5px 15px; border-radius: 20px;
+            transition: 0.3s;
+        }
+        .developer-credit a:hover { background-color: var(--primary-color); transform: translateY(-2px); }
+
+        /* الفوتر الأبيض المسطح */
+        footer {
+            position: fixed; bottom: 0; width: 100%; left: 0;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            padding: 10px 0; display: flex; justify-content: space-around;
+            z-index: 1000; box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+        .footer-btn {
+            background: none; border: none; color: var(--text-gray);
+            text-align: center; cursor: pointer; flex: 1; text-decoration: none;
+            padding: 8px 5px; transition: 0.3s; font-family: 'Cairo', sans-serif;
+            display: flex; flex-direction: column; align-items: center; gap: 5px;
+        }
+        .footer-btn:hover { color: var(--primary-color); }
+        .footer-btn i { font-size: 1.2rem; }
+        .footer-btn span { font-size: 0.85rem; font-weight: 700; }
+
+        /* النافذة المنبثقة */
+        .modal {
+            display: none; position: fixed; z-index: 3000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(43, 45, 66, 0.6); backdrop-filter: blur(3px);
+            justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: var(--bg-card); padding: 30px; border-radius: 12px;
+            width: 90%; max-width: 400px; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-top: 5px solid var(--primary-color);
+        }
+        table { width: 100%; margin-top: 15px; border-collapse: collapse; }
+        td { padding: 12px 5px; border-bottom: 1px solid var(--border-color); color: var(--text-dark); font-weight: 600; }
+        td:nth-child(2) { color: var(--secondary-color); text-align: end; }
+        
+        .close-modal {
+            margin-top: 25px; background: var(--bg-body); border: 1px solid var(--border-color); color: var(--text-dark);
+            padding: 10px; border-radius: 8px; cursor: pointer; font-weight: 700; width: 100%; 
+            font-size: 1rem; font-family: 'Cairo', sans-serif; transition: 0.3s;
+        }
+        .close-modal:hover { background: var(--primary-color); color: #fff; border-color: var(--primary-color); }
+
+        @media (max-width: 600px) {
+            .profile-content { align-items: center; text-align: center; }
+            html[dir="ltr"] .profile-content { align-items: center; text-align: center; }
+            .service-row { flex-direction: column; align-items: center; text-align: center; }
+            .time-title { flex-direction: column; align-items: flex-start; gap: 5px; }
+            html[dir="ltr"] .time-title { align-items: flex-start; }
+            .modal { align-items: flex-end; }
+            .modal-content { border-radius: 20px 20px 0 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="lang-btn" onclick="toggleLanguage()">English</button>
+
+    <div class="profile-container">
+        <div class="cover-photo"></div>
+        <div class="profile-content">
+            <img src="AMAR.jpeg" alt="Lawyer Profile" class="profile-img">
+            <h1 id="txt-name">عمار سوادي المحمداوي</h1>
+            <p class="subtitle" id="txt-role">محامٍ ومحكّم دولي ومترجم معتمد</p>
+            <div class="location-tag"><i class="fas fa-map-marker-alt"></i> <span id="txt-curr-loc">العراق ، بغداد</span></div>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="stats-bar">
+            <div class="stat-item">
+                <i class="fas fa-gavel stat-num"></i>
+                <span class="stat-label" id="lbl-stat1">محامٍ مجاز</span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-handshake stat-num"></i>
+                <span class="stat-label" id="lbl-stat2">محكم دولي</span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-language stat-num"></i>
+                <span class="stat-label" id="lbl-stat3">مترجم معتمد</span>
+            </div>
+        </div>
+
+        <section>
+            <h2 class="section-title"><i class="fas fa-id-card"></i> <span id="title-about">نبذة تعريفية</span></h2>
+            <p id="txt-about">
+                قانوني متمرس يتمتع بخلفية أكاديمية ومهنية رفيعة، يجمع بين الخبرة العملية العميقة في الترافع أمام كافة المحاكم العراقية وبين التخصص الأكاديمي الدولي. خبير في التحكيم التجاري الدولي وحاصل على البورد الأمريكي في القانون الدولي، مما يمنحني القدرة على إدارة القضايا المعقدة والمعاملات الرسمية بدقة متناهية، بالاعتماد على مهارات لغوية وقانونية رصينة كمترجم معتمد.
+            </p>
+        </section>
+
+        <section>
+            <h2 class="section-title"><i class="fas fa-briefcase"></i> <span id="title-services">مجالات الاختصاص</span></h2>
+            <div class="service-list">
+                <div class="service-row">
+                    <div class="service-icon"><i class="fas fa-balance-scale"></i></div>
+                    <div class="service-text">
+                        <h3 id="srv1-title">المحاماة والاستشارات</h3>
+                        <p id="srv1-desc">الترافع والتمثيل القانوني أمام كافة المحاكم العراقية بدرجاتها، وصياغة اللوائح القانونية والطعون بدقة تضمن حقوق الموكلين.</p>
+                    </div>
+                </div>
+                <div class="service-row">
+                    <div class="service-icon"><i class="fas fa-globe"></i></div>
+                    <div class="service-text">
+                        <h3 id="srv2-title">التحكيم التجاري الدولي</h3>
+                        <p id="srv2-desc">فض النزاعات التجارية خارج أروقة القضاء وفق المعايير الدولية، وتقديم الاستشارات في العقود العابرة للحدود.</p>
+                    </div>
+                </div>
+                <div class="service-row">
+                    <div class="service-icon"><i class="fas fa-file-signature"></i></div>
+                    <div class="service-text">
+                        <h3 id="srv3-title">المعاملات والاستشارات</h3>
+                        <p id="srv3-desc">إنجاز كافة المعاملات لدى الدوائر الحكومية، والمشورة بقوانين الاستثمار، الشركات، والأحوال الشخصية.</p>
+                    </div>
+                </div>
+                <div class="service-row">
+                    <div class="service-icon"><i class="fas fa-pen-nib"></i></div>
+                    <div class="service-text">
+                        <h3 id="srv4-title">الترجمة القانونية المعتمدة</h3>
+                        <p id="srv4-desc">ترجمة العقود والوثائق الرسمية من وإلى الإنجليزية، واعتمادها رسمياً بصفتي عضواً في جمعية المترجمين العراقيين.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title"><i class="fas fa-cogs"></i> <span id="title-exp">المهارات والخبرات</span></h2>
+            <div class="timeline">
+                <div class="time-item">
+                    <div class="time-title">
+                        <span id="job1-title">التمثيل القضائي والتحليل</span>
+                        <span class="time-badge" id="job1-meta">مهارات متقدمة</span>
+                    </div>
+                    <p class="time-desc" id="job1-desc">مهارات عالية في الإقناع والمرافعة الشفهية والتحريرية، مع القدرة على تفسير النصوص القانونية المعقدة وتطبيقها على الوقائع.</p>
+                </div>
+                <div class="time-item">
+                    <div class="time-title">
+                        <span id="job2-title">التفاوض واللغات</span>
+                        <span class="time-badge" id="job2-meta">عربي - إنجليزي</span>
+                    </div>
+                    <p class="time-desc" id="job2-desc">إتقان تام للغتين العربية والإنجليزية (قانونياً ولغوياً)، ومهارات تفاوضية متقدمة في تسوية النزاعات وحل المشكلات.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title"><i class="fas fa-graduation-cap"></i> <span id="title-edu">المؤهلات العلمية والشهادات</span></h2>
+            <ul id="list-edu">
+                <li>شهادة التحكيم التجاري الدولي: تخصص متقدم في فض النزاعات التجارية والمنازعات الدولية.</li>
+                <li>بكالوريوس قانون: الجامعة العراقية، 2024.</li>
+                <li>مترجم معتمد.</li>
+            </ul>
+        </section>
+
+        <div class="developer-credit">
+            <span id="dev-text1">تم تصميم وتطوير هذا الموقع بواسطة شركة</span> <strong>Codex</strong> <br>
+            <span id="dev-text2">لطلب موقع احترافي مشابه،</span> 
+            <a href="https://wa.me/9647715204894" target="_blank">
+                <i class="fab fa-whatsapp"></i> <span id="dev-btn">تواصل معنا</span>
+            </a>
+        </div>
+
+    </div>
+
+    <div id="hoursModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-title" style="color: var(--primary-color); margin-top: 0;">أوقات العمل</h3>
+            <table id="hours-table"></table>
+            <button class="close-modal" onclick="closeModal()" id="btn-close">إغلاق</button>
+        </div>
+    </div>
+
+    <footer>
+        <a href="tel:+9647890451023" class="footer-btn">
+            <i class="fas fa-phone-alt"></i>
+            <span id="btn-call">اتصال</span>
+        </a>
+        <a href="https://wa.me/9647890451023" target="_blank" class="footer-btn">
+            <i class="fab fa-whatsapp"></i>
+            <span id="btn-whatsapp">واتساب</span>
+        </a>
+        <a href="mailto:amarali4635@gmail.com" class="footer-btn">
+            <i class="fas fa-envelope"></i>
+            <span id="btn-email">بريد</span>
+        </a>
+        <button class="footer-btn" onclick="openModal()">
+            <i class="fas fa-clock"></i>
+            <span id="btn-hours">الدوام</span>
+        </button>
+    </footer>
+
+    <script>
+        const translations = {
+            ar: {
+                langBtn: "English",
+                name: "عمار سوادي المحمداوي",
+                role: "محامٍ ومحكّم دولي ومترجم معتمد",
+                currLoc: "العراق ، بغداد",
+                s1: "محامٍ مجاز", s2: "محكم دولي", s3: "مترجم معتمد",
+                tAbout: "نبذة تعريفية", tServices: "مجالات الاختصاص", tExp: "المهارات والخبرات", tEdu: "المؤهلات العلمية والشهادات",
+                txtAbout: "قانوني متمرس يتمتع بخلفية أكاديمية ومهنية رفيعة، يجمع بين الخبرة العملية العميقة في الترافع أمام كافة المحاكم العراقية وبين التخصص الأكاديمي الدولي. خبير في التحكيم التجاري الدولي وحاصل على البورد الأمريكي في القانون الدولي، مما يمنحني القدرة على إدارة القضايا المعقدة والمعاملات الرسمية بدقة متناهية، بالاعتماد على مهارات لغوية وقانونية رصينة كمترجم معتمد.",
+                srv1t: "المحاماة والاستشارات", srv1d: "الترافع والتمثيل القانوني أمام كافة المحاكم العراقية بدرجاتها، وصياغة اللوائح القانونية والطعون بدقة تضمن حقوق الموكلين.",
+                srv2t: "التحكيم التجاري الدولي", srv2d: "فض النزاعات التجارية خارج أروقة القضاء وفق المعايير الدولية، وتقديم الاستشارات في العقود العابرة للحدود.",
+                srv3t: "المعاملات والاستشارات", srv3d: "إنجاز كافة المعاملات لدى الدوائر الحكومية، والمشورة بقوانين الاستثمار، الشركات، والأحوال الشخصية.",
+                srv4t: "الترجمة القانونية المعتمدة", srv4d: "ترجمة العقود والوثائق الرسمية من وإلى الإنجليزية، واعتمادها رسمياً بصفتي عضواً في جمعية المترجمين العراقيين.",
+                j1t: "التمثيل القضائي والتحليل", j1m: "مهارات متقدمة", j1d: "مهارات عالية في الإقناع والمرافعة الشفهية والتحريرية، مع القدرة على تفسير النصوص القانونية المعقدة وتطبيقها على الوقائع.",
+                j2t: "التفاوض واللغات", j2m: "عربي - إنجليزي", j2d: "إتقان تام للغتين العربية والإنجليزية (قانونياً ولغوياً)، ومهارات تفاوضية متقدمة في تسوية النزاعات وحل المشكلات.",
+                eduList: "<li>شهادة التحكيم التجاري الدولي: تخصص متقدم في فض النزاعات التجارية والمنازعات الدولية.</li><li>بكالوريوس قانون: الجامعة العراقية، 2024.</li><li>مترجم معتمد.</li>",
+                bCall: "اتصال", bWhatsapp: "واتساب", bEmail: "بريد", bHours: "الدوام",
+                mTitle: "أوقات العمل", mClose: "إغلاق",
+                days: ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"],
+                time: "9ص - 5م", closed: "عطلة",
+                devText1: "تم تصميم وتطوير هذا الموقع بواسطة", devText2: "لطلب موقع احترافي مشابه،", devBtn: "تواصل معي"
+            },
+            en: {
+                langBtn: "عربي",
+                name: "Ammar Sawadi Al-Mohammadawi",
+                role: "Lawyer, Int'l Arbitrator & Certified Translator",
+                currLoc: "Baghdad, Iraq",
+                s1: "Licensed Lawyer", s2: "Int'l Arbitrator", s3: "Certified Translator",
+                tAbout: "Profile Overview", tServices: "Areas of Expertise", tExp: "Skills & Experience", tEdu: "Qualifications & Certifications",
+                txtAbout: "An experienced legal professional with a distinguished academic and professional background, combining deep practical experience in pleading before all Iraqi courts with international academic specialization. Expert in international commercial arbitration, ensuring precise management of complex cases and official transactions, backed by robust linguistic and legal skills as a certified translator.",
+                srv1t: "Advocacy & Consulting", srv1d: "Legal representation before all levels of Iraqi courts, drafting legal regulations and appeals with high precision to guarantee clients' rights.",
+                srv2t: "International Arbitration", srv2d: "Resolving commercial disputes outside the judiciary according to international standards, and advising on cross-border contracts.",
+                srv3t: "Official Transactions", srv3d: "Completing transactions at government departments, and advising on investment, corporate, and personal status laws.",
+                srv4t: "Certified Legal Translation", srv4d: "Translating contracts and official documents to and from English, and legally certifying them.",
+                j1t: "Judicial Representation & Analysis", j1m: "Advanced Skills", j1d: "High skills in persuasion, oral and written pleading, with the ability to interpret complex legal texts and apply them to facts.",
+                j2t: "Negotiation & Languages", j2m: "Arabic - English", j2d: "Complete mastery of Arabic and English (legally and linguistically), and advanced negotiation skills in dispute resolution.",
+                eduList: "<li>Int'l Commercial Arbitration Certificate: Advanced specialization in dispute resolution.</li><li>Bachelor of Law: Al-Iraqia University, 2024.</li><li>Certified Translator.</li>",
+                bCall: "Call", bWhatsapp: "WhatsApp", bEmail: "Email", bHours: "Hours",
+                mTitle: "Working Hours", mClose: "Close",
+                days: ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"],
+                time: "9AM - 5PM", closed: "Closed",
+                devText1: "Designed and developed by", devText2: "To request a similar website,", devBtn: "Contact Me"
+            }
+        };
+
+        let currentLang = 'ar';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const d = translations[currentLang];
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            
+            document.getElementById('lang-btn').innerText = d.langBtn;
+            document.getElementById('txt-name').innerText = d.name;
+            document.getElementById('txt-role').innerText = d.role;
+            document.getElementById('txt-curr-loc').innerText = d.currLoc;
+            
+            document.getElementById('lbl-stat1').innerText = d.s1;
+            document.getElementById('lbl-stat2').innerText = d.s2;
+            document.getElementById('lbl-stat3').innerText = d.s3;
+            
+            document.getElementById('title-about').innerText = d.tAbout;
+            document.getElementById('title-services').innerText = d.tServices;
+            document.getElementById('title-exp').innerText = d.tExp;
+            document.getElementById('title-edu').innerText = d.tEdu;
+            
+            document.getElementById('txt-about').innerText = d.txtAbout;
+            
+            document.getElementById('srv1-title').innerText = d.srv1t; document.getElementById('srv1-desc').innerText = d.srv1d;
+            document.getElementById('srv2-title').innerText = d.srv2t; document.getElementById('srv2-desc').innerText = d.srv2d;
+            document.getElementById('srv3-title').innerText = d.srv3t; document.getElementById('srv3-desc').innerText = d.srv3d;
+            document.getElementById('srv4-title').innerText = d.srv4t; document.getElementById('srv4-desc').innerText = d.srv4d;
+            
+            document.getElementById('job1-title').innerText = d.j1t; document.getElementById('job1-meta').innerText = d.j1m; document.getElementById('job1-desc').innerText = d.j1d;
+            document.getElementById('job2-title').innerText = d.j2t; document.getElementById('job2-meta').innerText = d.j2m; document.getElementById('job2-desc').innerText = d.j2d;
+            
+            document.getElementById('list-edu').innerHTML = d.eduList;
+            
+            document.getElementById('btn-call').innerText = d.bCall;
+            document.getElementById('btn-whatsapp').innerText = d.bWhatsapp;
+            document.getElementById('btn-email').innerText = d.bEmail;
+            document.getElementById('btn-hours').innerText = d.bHours;
+            
+            document.getElementById('modal-title').innerText = d.mTitle;
+            document.getElementById('btn-close').innerText = d.mClose;
+
+            // تحديث نصوص حقوق التصميم
+            document.getElementById('dev-text1').innerText = d.devText1;
+            document.getElementById('dev-text2').innerText = d.devText2;
+            document.getElementById('dev-btn').innerText = d.devBtn;
+        }
+
+        function openModal() {
+            const d = translations[currentLang];
+            const table = document.getElementById('hours-table');
+            let rows = '';
+            d.days.forEach((day, index) => {
+                let status = (index === 6) ? d.closed : d.time; 
+                rows += `<tr><td>${day}</td><td>${status}</td></tr>`;
+            });
+            table.innerHTML = rows;
+            document.getElementById('hoursModal').style.display = 'flex';
+        }
+
+        function closeModal() { document.getElementById('hoursModal').style.display = 'none'; }
+        window.onclick = function(e) { if(e.target == document.getElementById('hoursModal')) closeModal(); }
+    </script>
+</body>
+</html>
